@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Game Inggris Kiki</title>
+<!-- IKON APLIKASI GEDE & JELAS -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐱</text></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐱</text></svg>">
+<meta name="theme-color" content="#FF5FA2">
+<style>
+*{box-sizing:border-box;font-family:'Comic Sans MS',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#FFF6E5;color:#333}
+.top{background:#FFD6E8;padding:18px 14px 14px;text-align:center;border-radius:0 0 24px 24px}
+/* IKON BESAR */
+.big-icon{width:120px;height:120px;margin:0 auto 8px;background:white;border:6px solid #FFD400;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:72px;box-shadow:0 8px 0 #FFB300,0 12px 20px rgba(0,0,0,.15)}
+.top h1{margin:0;font-size:30px;color:#FF5FA2;line-height:1}
+.top p{margin:6px 0 0;font-size:12px;font-weight:700}
+.pill{display:inline-block;background:white;padding:6px 12px;border-radius:99px;font-size:12px;font-weight:800;margin:4px 2px;box-shadow:0 2px 0 #eee}
+.card{margin:12px;background:white;border-radius:20px;padding:14px;box-shadow:0 6px 0 #FFE0B2}
+input,select{width:100%;padding:12px;border:2px solid #FFE0B2;border-radius:14px;font-size:15px;margin:6px 0;background:#FFFDF7}
+.btn{width:100%;padding:14px;border:0;border-radius:16px;background:#FF5FA2;color:white;font-weight:900;font-size:16px;box-shadow:0 4px 0 #D63A7A;cursor:pointer}
+.btn.blue{background:#4DB6FF;box-shadow:0 4px 0 #2A8FD6}
+.btn.green{background:#4ECB71;box-shadow:0 4px 0 #2AA84F}
+.btn:active{transform:translateY(3px);box-shadow:none}
+.progress{height:12px;background:#FFF0D6;border-radius:99px;overflow:hidden}
+.progress div{height:100%;background:#4ECB71;width:0%;transition:.4s}
+#game{display:none;padding:12px;padding-bottom:30px}
+.hud{display:flex;justify-content:space-between;gap:8px;margin-bottom:10px}
+.hud div{flex:1;background:white;border-radius:14px;padding:8px;text-align:center;font-weight:900;font-size:13px;box-shadow:0 3px 0 #eee}
+.timer{color:#FF3B30}
+.qbox{background:white;border-radius:20px;padding:16px;text-align:center;box-shadow:0 6px 0 #FFE0B2}
+.qbox h2{font-size:20px;margin:6px 0}
+.qbox p{font-size:13px;color:#888;margin:0}
+.opt{padding:14px;border-radius:14px;margin:8px 0;background:#FFF6E5;border:2px solid #FFE0B2;font-weight:800;font-size:16px;cursor:pointer}
+.correct{background:#D4FFD9!important;border-color:#4ECB71!important}
+.wrong{background:#FFD6D6!important;border-color:#FF3B30!important}
+#camBox{position:relative;border-radius:18px;overflow:hidden;height:170px;background:#222;margin:10px 0}
+#cam{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+#camLabel{position:absolute;top:8px;left:8px;background:#FFD400;padding:5px 10px;border-radius:99px;font-size:11px;font-weight:900}
+#target{border:2px dashed #FF5FA2;border-radius:14px;padding:14px;text-align:center;background:#FFF0F6;font-weight:800;margin:10px 0}
+.drag{padding:12px 16px;background:white;border-radius:12px;display:inline-block;margin:4px;font-weight:900;box-shadow:0 3px 0 #ddd;touch-action:none;cursor:grab}
+.ranking{background:#F0FAFF;border-radius:16px;padding:12px;margin-top:10px}
+.rank-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px dashed #ddd;font-weight:700;font-size:14px}
+.hidden{display:none}
+.small-icon{width:64px;height:64px;background:white;border:4px solid #FFD400;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:36px;margin-right:8px;vertical-align:middle}
+</style>
+</head>
+<body>
+
+<div id="home">
+  <div class="top">
+    <!-- IKON GEDE & JELAS -->
+    <div class="big-icon">🐱</div>
+    <div style="font-weight:900;letter-spacing:1px">🌈 GAME INGGRIS KIKI 🌈</div>
+    <h1>Game Inggris<br>Kiki</h1>
+    <p>SMP • Bahasa Inggris • Campuran • Bareng Kiki!</p>
+    <span class="pill">⏱️ Lomba Cepat</span>
+    <span class="pill">🗺️ Mode Cerita</span>
+    <span class="pill">👆 Sentuh & Drag</span>
+  </div>
+  <div class="card">
+    <div style="display:flex;align-items:center"><span class="small-icon">🐱</span><div><b>👋 Halo! Aku Kiki!</b><br><span style="font-size:13px">Bantu Kiki selamatkan Pulau Kata!</span></div></div>
+    <div style="margin-top:10px"><b>Nama Kamu</b></div>
+    <input id="nama" placeholder="Contoh: Aisyah">
+    <div><b>Kelas</b></div>
+    <select id="kelas"><option>Kelas 7 SMP</option><option>Kelas 8 SMP</option><option>Kelas 9 SMP</option></select>
+    <button class="btn" onclick="mulai()">▶️ MAIN BARENG KIKI</button>
+    <button class="btn blue" style="margin-top:8px" onclick="nyalaKamera()">📸 NYALAKAN KAMERA AR</button>
+  </div>
+  <div class="card">
+    <b>🗺️ Peta Petualangan Kiki</b>
+    <div class="progress" style="margin-top:8px"><div id="pBar"></div></div>
+    <p style="font-size:13px">Level 1: Hutan Kosakata → Level 2: Sungai Grammar → Level 3: Gunung Listening → Level 4: Istana Campuran → Level 5: Final Boss!</p>
+    <div class="ranking"><b>🏆 Ranking Teman Kiki</b><div id="rankList"></div></div>
+  </div>
+</div>
+
+<div id="game">
+  <div class="hud">
+    <div>⭐ Skor<br><span id="skor">0</span></div>
+    <div class="timer">⏱️ <span id="waktu">15</span> detik</div>
+    <div>❤️ Nyawa<br><span id="nyawa">❤️❤️❤️</span></div>
+  </div>
+  <div class="progress"><div id="gBar"></div></div>
+  <div id="camBox" class="hidden"><video id="cam" autoplay playsinline muted></video><span id="camLabel">LIVE KAMERA AR 📸</span></div>
+  <div class="qbox"><p id="levelTxt">LEVEL 1</p><h2 id="soalTxt">Loading...</h2><p id="hintTxt"></p></div>
+  <div id="areaJawab"></div>
+  <div id="target" class="hidden">Taruh jawaban benar ke sini! 👇</div>
+  <div id="pesan" style="text-align:center;font-weight:900;font-size:18px;min-height:28px"></div>
+  <button class="btn green" onclick="lanjut()" id="btnLanjut" style="display:none">Lanjut ➡️</button>
+  <button class="btn" style="background:#999;box-shadow:0 4px 0 #666;margin-top:8px" onclick="location.reload()">Keluar</button>
+</div>
+
+<script>
+let soal=[
+{level:"LEVEL 1 - Hutan Kosakata", q:"What is 'perpustakaan' in English?", hint:"Tempat banyak buku", type:"pilih", opts:["Library","School","Market","Hospital"], benar:"Library"},
+{level:"LEVEL 1 - Hutan Kosakata", q:"Drag kata yang artinya 'Bahagia' ke kotak!", hint:"Seret jawabannya", type:"drag", opts:["Happy","Sad","Angry","Tired"], benar:"Happy"},
+{level:"LEVEL 2 - Sungai Grammar", q:"She ___ to school every day.", hint:"She = he/she/it + s", type:"pilih", opts:["go","goes","going","gone"], benar:"goes"},
+{level:"LEVEL 2 - Sungai Grammar", q:"They ___ playing football now.", hint:"Now = sedang", type:"pilih", opts:["is","am","are","was"], benar:"are"},
+{level:"LEVEL 3 - Gunung Listening", q:"'I am hungry' artinya?", hint:"Perut bunyi...", type:"pilih", opts:["Aku mengantuk","Aku lapar","Aku haus","Aku lelah"], benar:"Aku lapar"},
+{level:"LEVEL 4 - Istana Campuran", q:"Lawan kata 'Big' adalah?", hint:"Kecil", type:"pilih", opts:["Small","Tall","Long","Big"], benar:"Small"},
+{level:"LEVEL 5 - FINAL BOSS!", q:"Drag kata yang artinya 'Berani' ke kotak!", hint:"Boss terakhir!", type:"drag", opts:["Brave","Shy","Lazy","Scared"], benar:"Brave"},
+];
+let idx=0, skor=0, nyawa=3, timer, sisa=15, sudahJawab=false;
+let rank=JSON.parse(localStorage.getItem('rankKiki')||'[]');
+function tampilRank(){ let h=rank.length? rank.map((r,i)=>`<div class="rank-row"><span>${i+1}. ${r.nama} - ${r.kelas}</span><b>${r.skor}</b></div>`).join('') : '<p style="font-size:13px">Belum ada ranking, jadi teman pertama Kiki yuk!</p>'; document.getElementById('rankList').innerHTML=h; }
+tampilRank();
+function bunyi(ok){ try{ let c=new (window.AudioContext||window.webkitAudioContext)(); let o=c.createOscillator(); let g=c.createGain(); o.connect(g); g.connect(c.destination); o.frequency.value= ok? 880:220; o.type='sine'; g.gain.value=.15; o.start(); setTimeout(()=>{o.frequency.value= ok? 1200:150; setTimeout(()=>o.stop(),150)},120); }catch(e){} }
+function mulai(){ let nama=document.getElementById('nama').value.trim()||'Teman Kiki'; localStorage.setItem('namaSiswa',nama); document.getElementById('home').style.display='none'; document.getElementById('game').style.display='block'; tampilSoal(); }
+function nyalaKamera(){ document.getElementById('camBox').classList.remove('hidden'); navigator.mediaDevices.getUserMedia({video:true}).then(s=>document.getElementById('cam').srcObject=s).catch(()=>alert('Kamera ditolak, gak apa-apa tetap bisa main!')); }
+function tampilSoal(){ sudahJawab=false; sisa=15; document.getElementById('pesan').innerText=''; document.getElementById('btnLanjut').style.display='none'; let s=soal[idx]; document.getElementById('levelTxt').innerText=s.level; document.getElementById('soalTxt').innerText=s.q; document.getElementById('hintTxt').innerText='💡 '+s.hint; document.getElementById('gBar').style.width=((idx)/soal.length*100)+'%'; let area=document.getElementById('areaJawab'); let target=document.getElementById('target'); if(s.type==='pilih'){ target.classList.add('hidden'); area.innerHTML=s.opts.map(o=>`<div class="opt" onclick="jawab(this,'${o}')">${o}</div>`).join(''); } else { target.classList.remove('hidden'); area.innerHTML=s.opts.map(o=>`<span class="drag" data-v="${o}">${o}</span>`).join(''); document.querySelectorAll('.drag').forEach(el=>buatDrag(el)); } clearInterval(timer); document.getElementById('waktu').innerText=sisa; timer=setInterval(()=>{ sisa--; document.getElementById('waktu').innerText=sisa; if(sisa<=0){ clearInterval(timer); waktuHabis(); } },1000); }
+function buatDrag(el){ let x=0,y=0; el.addEventListener('pointerdown',e=>{x=e.clientX; y=e.clientY; el.setPointerCapture(e.pointerId); el.style.position='fixed'; el.style.zIndex=99}); el.addEventListener('pointermove',e=>{ if(e.buttons!==1) return; el.style.left=(el.offsetLeft+(e.clientX-x))+'px'; el.style.top=(el.offsetTop+(e.clientY-y))+'px'; x=e.clientX; y=e.clientY; cekTarget(el); }); }
+function cekTarget(el){ let t=document.getElementById('target').getBoundingClientRect(); let r=el.getBoundingClientRect(); if(r.top>t.top-30 && r.bottom<t.bottom+30 && r.left>t.left-30){ jawab(el, el.dataset.v); } }
+function jawab(el, val){ if(sudahJawab) return; sudahJawab=true; clearInterval(timer); let benar=soal[idx].benar; if(val===benar){ skor+= 100 + sisa*10; bunyi(true); document.getElementById('pesan').innerText='✅ BENAR! HORE! KIKI BANGGA! 🎉 +'+(100+sisa*10); if(el.classList) el.classList.add('correct'); } else { nyawa--; bunyi(false); document.getElementById('pesan').innerText='❌ Aduh! Jawabannya: '+benar; if(el.classList) el.classList.add('wrong'); document.getElementById('nyawa').innerText='❤️'.repeat(Math.max(nyawa,0)); if(nyawa<=0){ setTimeout(()=>selesai(true),1000); return; } } document.getElementById('skor').innerText=skor; document.getElementById('btnLanjut').style.display='block'; }
+function waktuHabis(){ if(sudahJawab) return; sudahJawab=true; nyawa--; bunyi(false); document.getElementById('pesan').innerText='⏰ Waktu habis! Jawabannya: '+soal[idx].benar; document.getElementById('nyawa').innerText='❤️'.repeat(Math.max(nyawa,0)); document.getElementById('btnLanjut').style.display='block'; if(nyawa<=0) setTimeout(()=>selesai(true),1000); }
+function lanjut(){ idx++; if(idx>=soal.length){ selesai(false); return; } tampilSoal(); }
+function selesai(kalah){ let nama=localStorage.getItem('namaSiswa')||'Teman Kiki'; let kelas=document.getElementById('kelas').value; if(!kalah){ bunyi(true); setTimeout(()=>bunyi(true),200); } rank.push({nama, kelas, skor}); rank.sort((a,b)=>b.skor-a.skor); rank=rank.slice(0,5); localStorage.setItem('rankKiki',JSON.stringify(rank)); alert((kalah?'Yah, nyawa habis 😢 Kata Kiki: Coba lagi ya!\n':'YEAY! Kamu selamatkan Pulau Kata bareng Kiki! 🏆\n')+'Skor akhir kamu: '+skor); location.reload(); }
+</script>
+</body>
+</html>
